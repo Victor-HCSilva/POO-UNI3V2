@@ -1,0 +1,38 @@
+class Bullet{
+    #posX;
+    #posY;
+    #velocity = 10;
+    #size = 5;
+    #void = 9999
+
+    shot(x, y, d){
+        circle(x, y, this.#size)
+    }
+
+    setSize(newS){
+        this.#size = newS
+    }
+
+    getOrSetPosX(action, value){
+        if (action.toLowerCase() === "get"){
+            return this.#posX
+        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
+             this.#posX = value
+        }
+    }
+
+    getOrSetPosY(action, value){
+        if (action.toLowerCase() === "get"){
+            return this.#posY
+        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
+             this.#posY = value
+        }
+    }
+
+    leave(w, h){
+        if(this.#posX > w + this.#void){
+            this.#posX = this.#void
+            this.#posY = this.#void
+        }  
+    }
+}
