@@ -6,6 +6,39 @@ function setup() {
   function draw() {
     background("gray")
 
+// 1
+if (keyIsDown(LEFT_ARROW)) {
+  nave.arrowsControls("LEFT");
+}
+if (keyIsDown(RIGHT_ARROW)) {
+nave.arrowsControls("RIGHT");
+}
+if (keyIsDown(UP_ARROW)) {
+nave.arrowsControls("UP");
+}
+if (keyIsDown(DOWN_ARROW)) {
+nave.arrowsControls("DOWN");
+}
+if (keyIsDown(" ")){ // espaço - chama a função de atirar
+  nave.arrowsControls("space")
+}
+
+// 2
+if (keyIsDown("a")) {
+nave.KeyControls("a");
+}
+if (keyIsDown("d")) {
+nave.KeyControls("d");
+}
+if (keyIsDown("w")) {
+nave.KeyControls("w");
+}
+if (keyIsDown("s")) {
+nave.KeyControls("s");
+}
+
+nave.create();
+nave.doNotLeave(WIDTH, HEIGHT)
     
   }
 
