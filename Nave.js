@@ -29,6 +29,9 @@ class Nave{
         }
         if (key === "down"){  
             this.#posY+=this.#velocity
+        } 
+        if (key === "space"){
+            this.shot()
         }
     }
 
@@ -46,7 +49,9 @@ class Nave{
         }
         if (key === "s"){  
             this.#posY+=this.#velocity
-        }
+        } if (key === "e"){
+            this.shot()
+        } 
     }
 
     setSize(newS){
@@ -82,5 +87,10 @@ class Nave{
         if(this.#posY < 0){
             this.#posY = 0
         } 
+    }
+
+    shot(w, h){
+        let b = new Bullet(this.#posX + (this.#size / 2), this.#posY, 5, w, h)
+        b.shot()
     }
 }
