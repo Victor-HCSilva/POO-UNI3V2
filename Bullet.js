@@ -22,8 +22,10 @@ class Bullet{
         this.#posX = undefined
         this.#posY = undefined 
     }
+
     isUndefined(){
-        return this.#posX === undefined && this.#posY === undefined
+        return ((this.#posX == undefined || this.#posX == NaN) &&
+         (this.#posY == undefined || this.#posY == NaN ))
     }
 
     shot(){
@@ -33,7 +35,6 @@ class Bullet{
 
 
     bullet(){
-        
         if (!this.isUndefined()){
             circle(this.#posX, this.#posY, this.#size)
         }
@@ -61,20 +62,20 @@ class Bullet{
         this.#size = newS
     }
 
-    getOrSetPosX(action, value){
-        if (action.toLowerCase() === "get"){
-            return this.#posX
-        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
-             this.#posX = value
-        }
+    getPosX(){
+        return this.#posX
     }
 
-    getOrSetPosY(action, value){
-        if (action.toLowerCase() === "get"){
-            return this.#posY
-        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
-             this.#posY = value
-        }
+    setPosX(value){
+        this.#posX = value
+    }
+
+    getPosY(){
+        return this.#posY
+    }
+
+    setPosY(value){
+        this.#posY = value
     }
 
     leave(w, h){

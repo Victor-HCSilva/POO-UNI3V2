@@ -2,7 +2,13 @@ function setup() {
     createCanvas(WIDTH, HEIGHT);
     
     nave1 = new Nave(posX1, posY1, velocity)
+    nave2 = new Nave(posX2, posY2, velocity)
     bulletPlayer1 = new Bullet(
+      bulletVelocity,
+      WIDTH, 
+      HEIGHT
+    )
+    bulletPlayer2 = new Bullet(
       bulletVelocity,
       WIDTH, 
       HEIGHT
@@ -28,6 +34,7 @@ function setup() {
       nave1.arrowsControls("DOWN");
     }
 
+    // Atirar
     if (keyIsDown(" ")){
       if (bulletPlayer1.isUndefined()){
         bulletPlayer1.setPosXAndPosY(
@@ -35,15 +42,28 @@ function setup() {
           nave1.getPosY(),
         )
       }
+      
+      // Flag de movimentação
       bulletPlayer1.setIsShoting(true)
+      console.log("Is undefined: ",
+      bulletPlayer1.isUndefined(), 
+      bulletPlayer1.getPosX(), 
+      bulletPlayer1.getPosY()
+      )
     }
     
     if (bulletPlayer1.getIsShoting()){
       bulletPlayer1.shot() 
       bulletPlayer1.moveBullet()
+     
     }
     
     nave1.doNotLeave(WIDTH, HEIGHT)
     nave1.create();
-    
+
+    nave2.doNotLeave(WIDTH, HEIGHT)
+    nave2.create()
+
+
+    Collision.collision(nave2, bulletPlayer1)    
 }
