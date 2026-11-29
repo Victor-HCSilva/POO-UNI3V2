@@ -57,21 +57,24 @@ class Nave{
     setSize(newS){
         this.#size = newS
     }
-
-    getOrSetPosX(action, value){
-        if (action.toLowerCase() === "get"){
-            return this.#posX
-        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
-             this.#posX = value
-        }
+    getSize(newS){
+        return this.#size 
     }
 
-    getOrSetPosY(action, value){
-        if (action.toLowerCase() === "get"){
-            return this.#posY
-        } if (action.toLowerCase() === "set" && typeof(value) == "number"){
-             this.#posY = value
-        }
+    getPosX(){
+        return this.#posX
+    }
+
+    setPosX(value){
+        this.#posX = value
+    }
+
+    getPosY(){
+        return this.#posY
+    }
+
+    setPosY(value){
+        this.#posY = value
     }
 
     doNotLeave(w, h){
@@ -87,10 +90,5 @@ class Nave{
         if(this.#posY < 0){
             this.#posY = 0
         } 
-    }
-
-    shot(w, h){
-        let b = new Bullet(this.#posX + (this.#size / 2), this.#posY, 5, w, h)
-        b.shot()
     }
 }

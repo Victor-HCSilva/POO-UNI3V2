@@ -2,32 +2,59 @@ class Bullet{
     #posX;
     #posY;
     #velocity;
-    #size = 5;
-    #void = 9999
+    #size = 6;
+    #void = -30
+    #isShooting = false
+    
 
-    constructor(x, y, v=5, w, h){
-        this.#posX = x
-        this.#posY = y 
-        this.v = v 
+    constructor(v, w, h){
+        this.#velocity = v 
         this.w = w
         this.h = h
     }
 
+    setPosXAndPosY(x, y){
+        this.#posX = x
+        this.#posY = y 
+    }
+
+    resetPosXAndPosY(){
+        this.#posX = undefined
+        this.#posY = undefined 
+    }
+    isUndefined(){
+        return this.#posX === undefined && this.#posY === undefined
+    }
+
     shot(){
-        console.log("Foi chamado")
         this.bullet()
         this.moveBullet()
     }
 
+
     bullet(){
-        circle(this.#posX, this.#posY, this.#size)
-        this.moveBullet()
-    }
+        
+        if (!this.isUndefined()){
+            circle(this.#posX, this.#posY, this.#size)
+        }
+    }   
 
     moveBullet(){
-        if(this.#posY < this.#void){
-            this.#posY += this.#velocity
+        if (this.#isShooting){
+            this.#posY -= this.#velocity
+            if (this.#posY <= this.#void){
+                this.#isShooting = false
+                this.resetPosXAndPosY()
+            }
         }
+    }
+
+    getIsShoting(){
+        return this.#isShooting
+    }
+
+    setIsShoting(value){
+        this.#isShooting = value
     }
 
     setSize(newS){
