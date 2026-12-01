@@ -5,12 +5,9 @@ class Bullet{
     #size = 6;
     #void = -30
     #isShooting = false
-    
 
-    constructor(v, w, h){
-        this.#velocity = v 
-        this.w = w
-        this.h = h
+    constructor(v){
+        this.#velocity = v  
     }
 
     setPosXAndPosY(x, y){
@@ -21,11 +18,11 @@ class Bullet{
     resetPosXAndPosY(){
         this.#posX = undefined
         this.#posY = undefined 
+        this.#isShooting = false
     }
 
     isUndefined(){
-        return ((this.#posX == undefined || this.#posX == NaN) &&
-         (this.#posY == undefined || this.#posY == NaN ))
+        return (this.#posX == undefined) && (this.#posY == undefined) 
     }
 
     shot(){
@@ -33,18 +30,21 @@ class Bullet{
         this.moveBullet()
     }
 
-
     bullet(){
         if (!this.isUndefined()){
             circle(this.#posX, this.#posY, this.#size)
+        } else {
+            console.log("posX e posY não definidos: ", this.#posX, this.#posY )
         }
     }   
 
     moveBullet(){
         if (this.#isShooting){
+            // Movimento horizontal
             this.#posY -= this.#velocity
+
+            // Reset
             if (this.#posY <= this.#void){
-                this.#isShooting = false
                 this.resetPosXAndPosY()
             }
         }
@@ -56,6 +56,10 @@ class Bullet{
 
     setIsShoting(value){
         this.#isShooting = value
+    }
+
+    getSize(){
+        return this.#size 
     }
 
     setSize(newS){
@@ -76,12 +80,5 @@ class Bullet{
 
     setPosY(value){
         this.#posY = value
-    }
-
-    leave(w, h){
-        if(this.#posX > w + this.#void){
-            this.#posX = this.#void
-            this.#posY = this.#void
-        }  
     }
 }

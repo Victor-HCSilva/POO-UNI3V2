@@ -5,13 +5,11 @@ class Collision{
             (bullet.getPosX() > nave.getPosX()) &&
             (bullet.getPosX() < nave.getPosX() + nave.getSize()) 
         ){
-            console.log("colidiu")
+            // console.log("colidiu")
             textAlign(LEFT, CENTER);
             textFont('Consolas New');
             textSize(12);
-
-            // Display instructions.
-            text('Colidiu', 5, 50, 90);
+            bullet.resetPosXAndPosY()
         }
     }
 }
