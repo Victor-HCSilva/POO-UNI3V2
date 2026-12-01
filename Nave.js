@@ -3,6 +3,7 @@ class Nave{
     #posY;
     #velocity;
     #size;
+    #points = 0;
 
     constructor(x, y, v){
         this.#posX = x 
@@ -90,5 +91,17 @@ class Nave{
         if(this.#posY < 0){
             this.#posY = 0
         } 
+    }
+
+    getPoints(){
+        return this.#points
+    }
+
+    setPoints(value){
+        this.#points += value
+    }
+    
+    checkCollision(nave, bullet){
+        Collision.collision(nave, bullet)
     }
 }

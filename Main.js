@@ -14,7 +14,16 @@ function setup() {
   }
   
   function draw() {
+
+
     background(backgroundColor)
+    textAlign(LEFT, CENTER);
+    textFont('Consolas New');
+    textSize(12);
+
+    // Display instructions.
+    text('Pontuação: ' + nave1.getPoints(), 5, 50, 90);
+      
     
     // 1
     if (keyIsDown(LEFT_ARROW)) {
@@ -37,10 +46,8 @@ function setup() {
           nave1.getPosX() + nave1.getSize() / 2,
           nave1.getPosY(),
         )
-      } else {
-        // Flag de movimentação
-        bulletPlayer1.setIsShoting(true)
       } 
+        bulletPlayer1.setIsShoting(true) 
     }
     
     if (bulletPlayer1.getIsShoting()){
@@ -54,5 +61,7 @@ function setup() {
     nave2.doNotLeave(WIDTH, HEIGHT)
     nave2.create()
 
-    Collision.collision(nave2, bulletPlayer1)    
+    
+    // Verificam as colisões
+    nave1.checkCollision(nave2, bulletPlayer1)
 }
