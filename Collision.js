@@ -2,11 +2,7 @@ class Collision{
     #yes = false
 
     collision(nave, bullet){
-        if (
-            bullet.getPosY() < (nave.getPosY() + nave.getSize()) &&
-            (bullet.getPosX() > nave.getPosX()) &&
-            (bullet.getPosX() < nave.getPosX() + nave.getSize()) 
-        ){
+        if (bullet.getPosY() >= nave.getPosY() && bullet.x > nave.getSize()){
             console.log("colidiu")
             textAlign(LEFT, CENTER);
             textFont('Consolas New');

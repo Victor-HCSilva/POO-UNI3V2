@@ -49,7 +49,7 @@ class Enemy{
     }
 
     changeLocation(w){
-        this.#posX = this.#getRandomArbitrary(this.#size, w)
+        this.#posX = this.#getRandomArbitrary(this.#size, w - this.#size)
     }
 
 }

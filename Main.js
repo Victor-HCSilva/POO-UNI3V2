@@ -65,6 +65,4 @@ function setup() {
     e.changeLocation(WIDTH)
     
   }
-
-
 }
