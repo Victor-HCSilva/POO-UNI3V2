@@ -100,6 +100,5 @@ class Nave{
     setPoints(){
         this.#points += 1
     }
-
     
 }

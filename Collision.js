@@ -15,7 +15,6 @@ class Collision{
             // Display instructions.
             text('Colidiu', 5, 100, 90);
             this.#yes = true
-            nave.setPoints()
             bullet.resetPosXAndPosY()
         }
         return this.#yes

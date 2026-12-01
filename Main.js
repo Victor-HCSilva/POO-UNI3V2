@@ -1,16 +1,14 @@
+let e;
+
 function setup() {
     createCanvas(WIDTH, HEIGHT);
     
     nave1 = new Nave(posX1, posY1, velocity)
-    nave2 = new Nave(posX2, posY2, velocity)
 
     bulletPlayer1 = new Bullet(
       bulletVelocity
     )
-
-    bulletPlayer2 = new Bullet(
-      bulletVelocity
-    )
+    e = new Enemy(150, 50, velocity)    
   }
   
   function draw() {
@@ -58,16 +56,15 @@ function setup() {
     nave1.doNotLeave(WIDTH, HEIGHT)
     nave1.create();
 
-    nave2.doNotLeave(WIDTH, HEIGHT)
-    nave2.create()
-
-    
-    // Verificam as colisões
-    // nave1.checkCollision(nave2, bulletPlayer1)
     let c = new Collision()
-    
 
-    if (c.collision(nave2, bulletPlayer1)){
-      nave1.setPoints()
-    }
+    e.drawEnemy()
+
+  if (c.collision(e, bulletPlayer1)){
+    nave1.setPoints()
+    e.changeLocation(WIDTH)
+    
+  }
+
+
 }
