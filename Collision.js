@@ -1,7 +1,7 @@
 class Collision{
-    static yes = false
+    #yes = false
 
-    static collision(nave, bullet){
+    collision(nave, bullet){
         if (
             bullet.getPosY() < (nave.getPosY() + nave.getSize()) &&
             (bullet.getPosX() > nave.getPosX()) &&
@@ -13,11 +13,11 @@ class Collision{
             textSize(12);
 
             // Display instructions.
-            text('Colidiu', 5, 50, 90);
-            this.yes = true
+            text('Colidiu', 5, 100, 90);
+            this.#yes = true
+            nave.setPoints()
             bullet.resetPosXAndPosY()
-            nave.setPoints(1)
         }
-        return this.yes
+        return this.#yes
     }
 }

@@ -63,5 +63,11 @@ function setup() {
 
     
     // Verificam as colisões
-    nave1.checkCollision(nave2, bulletPlayer1)
+    // nave1.checkCollision(nave2, bulletPlayer1)
+    let c = new Collision()
+    
+
+    if (c.collision(nave2, bulletPlayer1)){
+      nave1.setPoints()
+    }
 }

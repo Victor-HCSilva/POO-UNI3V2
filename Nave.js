@@ -97,11 +97,9 @@ class Nave{
         return this.#points
     }
 
-    setPoints(value){
-        this.#points += value
+    setPoints(){
+        this.#points += 1
     }
+
     
-    checkCollision(nave, bullet){
-        Collision.collision(nave, bullet)
-    }
 }
