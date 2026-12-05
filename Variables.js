@@ -12,6 +12,7 @@ let posX2 = 250;
 let posY2 = 50;
 let backgroundColor = "gray"
 let atirar;
- 
+let screen = "menu" 
+
 let HEIGHT = 400
 let WIDTH = 400

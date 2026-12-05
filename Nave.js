@@ -101,4 +101,7 @@ class Nave{
         this.#points += 1
     }
     
+    resetPoints(){
+        this.#points = 0;
+    }
 }
