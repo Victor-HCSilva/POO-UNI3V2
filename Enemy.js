@@ -3,6 +3,8 @@ class Enemy{
     #posY;
     #velocity;
     #size = 30;
+    #bulletSize = 5 
+    #bulletVelocity = 3
 
     constructor(x, y, v){
         this.#velocity = v
@@ -10,20 +12,14 @@ class Enemy{
         this.#posY = y
     }
 
+    // Retorna uma posição aleatória
     #getRandomArbitrary(min, max) {
         return Math.random() * (max - min) + min;
       }
 
     drawEnemy(){
         circle(this.#posX, this.#posY, this.#size)
-
-        // circle(
-        //     this.#getRandomArbitrary(this.#posX / 2, this.#posX), 
-        //     this.#getRandomArbitrary(this.#posY / 2, this.#posY), 
-        //     this.#size
-        // )
     }
-    
     
     setSize(newS){
         this.#size = newS
@@ -47,9 +43,19 @@ class Enemy{
     setPosY(value){
         this.#posY = value
     }
-
+    
+    // Muda a posição do desenho
     changeLocation(w){
         this.#posX = this.#getRandomArbitrary(this.#size, w - this.#size)
+    }
+
+    shot(){
+        console.log()
+        let tempY = this.#posY
+        circle(this.getPosX(), tempY, this.#bulletSize)
+        if(this.getPosY() < 999){
+            tempY = (tempY + this.#bulletVelocity)
+        }
     }
 
 }
